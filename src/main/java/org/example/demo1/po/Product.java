@@ -1,4 +1,4 @@
-package org.example.demo1.entity.po;
+package org.example.demo1.po;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
  * <p>
  * 商品表
  * </p>
- * @author die-4y
+ * @author DIE-4Y
  * @since 2026-06-10
  */
 @Data

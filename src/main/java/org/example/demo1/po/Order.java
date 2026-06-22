@@ -1,4 +1,4 @@
-package org.example.demo1.entity.po;
+package org.example.demo1.po;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -8,38 +8,51 @@ import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
  * <p>
- * 用户表
+ * 订单表
  * </p>
- * @author die-4y
+ * @author DIE-4Y
  * @since 2026-06-10
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("user")
-public class User implements Serializable {
+@TableName("`order`")
+public class Order implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    /**
-     * 用户ID
-     */
-    @TableId(value = "id", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.INPUT)
     private Long id;
 
     /**
-     * 昵称
+     * 用户ID，关联user.id（逻辑外键）
      */
-    private String nickName;
+    private Long userId;
 
     /**
-     * 手机号
+     * 商品ID
      */
-    private String phone;
+    private Long productId;
+
+    /**
+     * 购买数量
+     */
+    private Integer quantity;
+
+    /**
+     * 总价
+     */
+    private BigDecimal totalPrice;
+
+    /**
+     * 1-待支付 2-已支付 3-已取消
+     */
+    private Integer status;
 
     /**
      * 创建时间
